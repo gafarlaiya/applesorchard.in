@@ -8,6 +8,7 @@ DIST = os.path.join(ROOT, "dist")
 WA = "919978791167"
 PHONE = "+91 99787 91167"
 GTM = "GTM-53GBV286"
+GA_ID = "G-8RERSLDY50"
 TODAY = "2026-11-25"
 AUTHOR = {"@type": "Person", "name": "Gafar Laiya", "jobTitle": "Founder, Gujarat Bio Organics",
           "url": "https://www.gujaratbio.com/about"}
@@ -62,7 +63,7 @@ def shell(path, title, desc, body, lang="en", schemas=None, crumbs=None, alterna
 <meta name="theme-color" content="#F6F3EE"><link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&family=Young+Serif{'&family=Noto+Sans+Devanagari:wght@400;700' if lang=='hi' else ''}{'&family=Noto+Sans+Gujarati:wght@400;700' if lang=='gu' else ''}&display=optional"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&family=Young+Serif{'&family=Noto+Sans+Devanagari:wght@400;700' if lang=='hi' else ''}{'&family=Noto+Sans+Gujarati:wght@400;700' if lang=='gu' else ''}&display=optional" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&family=Young+Serif{'&family=Noto+Sans+Devanagari:wght@400;700' if lang=='hi' else ''}{'&family=Noto+Sans+Gujarati:wght@400;700' if lang=='gu' else ''}&display=optional" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/styles.css?v={TODAY}">{extra_head}{ld}
+<link rel="stylesheet" href="/styles.css?v={TODAY}"><script src="/ga-init.js" async></script>{extra_head}{ld}
 <script>window.dataLayer=window.dataLayer||[];(function(){{var done=false;function load(){{if(done)return;done=true;window.dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id={GTM}';document.head.appendChild(j);}}['scroll','pointerdown','keydown','touchstart'].forEach(function(e){{window.addEventListener(e,load,{{once:true,passive:true}});}});window.addEventListener('load',function(){{setTimeout(load,4000);}});}})();</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{'/' if lang=='en' else nav[0][0]}">{LEAF}Apple Orchard India</a><nav class="nav" aria-label="Main">{navh}</nav>{langs}</div></header>
@@ -162,6 +163,7 @@ if __name__ == "__main__":
     shutil.copy(os.path.join(ROOT, "src", "235bb937b1754b038af67d3b9269d1b8.txt"), DIST)  # IndexNow key
     if os.path.exists(os.path.join(ROOT, "src", "og.png")):
         shutil.copy(os.path.join(ROOT, "src", "og.png"), DIST)
+    open(os.path.join(DIST, "ga-init.js"), "w").write("window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','%s');window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=%s';document.head.appendChild(s)},800)});\n" % (GA_ID, GA_ID))
     open(os.path.join(DIST, "icon.svg"), "w").write(LEAF.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace("<svg ", '<svg width="64" height="64" ', 1).replace("<path", '<rect width="32" height="32" rx="7" fill="#1D4A2B"/><path', 1))
     import content, content_local
     content.build(globals())
