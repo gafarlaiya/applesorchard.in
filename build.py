@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 WA = "919978791167"
 PHONE = "+91 99787 91167"
-GTM = "GTM-5R35GWSQ"
+GTM = "GTM-53GBV286"
 TODAY = "2026-11-25"
 AUTHOR = {"@type": "Person", "name": "Gafar Laiya", "jobTitle": "Founder, Gujarat Bio Organics",
           "url": "https://www.gujaratbio.com/about"}
